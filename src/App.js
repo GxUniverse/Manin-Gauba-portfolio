@@ -2648,7 +2648,7 @@ function MarketingContent() {
     {
       id: "maimone-legal",
       name: "Maimone Legal",
-      logo: null,
+      logo: asset("Maimone Legal Scales Logo.webp"),
       blurb:
         "Developed immigration-focused short-form content and supported social media strategy, audience engagement, and community management for a South Florida law firm.",
       projects: [],
