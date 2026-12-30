@@ -1559,6 +1559,84 @@ function CRTLayout({
   color: var(--muted);
 }
 
+.brandSocialCard{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 22px 0;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #111820, #050607);
+  text-align: left;
+}
+.brandSocialAvatar{
+  width: clamp(78px, 12vw, 116px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.18);
+}
+.brandSocialInfo{
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.brandSocialPlatform{
+  color: var(--muted);
+  font: 600 12px/1.3 Inter;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.brandSocialHandle{
+  display: block;
+  margin: 6px 0 4px;
+  color: var(--text);
+  font: 800 clamp(19px, 3vw, 27px)/1.2 "Space Grotesk", Inter;
+  overflow-wrap: anywhere;
+}
+.brandSocialName{
+  color: var(--muted);
+  font: 500 14px/1.5 Inter;
+}
+.brandSocialStats{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin-top: 16px;
+}
+.brandSocialStat{
+  color: var(--muted);
+  font: 500 12px/1.4 Inter;
+}
+.brandSocialStat strong{
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text);
+  font: 800 22px/1.2 "Space Grotesk", Inter;
+}
+.brandSocialDate{
+  margin: 10px 0 0;
+  color: var(--muted);
+  font: 500 12px/1.5 Inter;
+}
+.brandSocialLink{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 9px;
+  padding: 11px 16px;
+  color: var(--text);
+  background: rgba(255,255,255,.06);
+  font: 700 14px/1.2 Inter;
+  text-decoration: none;
+}
+.brandSocialLink:hover,
+.brandSocialLink:focus-visible{
+  background: rgba(255,255,255,.13);
+}
 .brandPopupGrid{
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2483,6 +2561,40 @@ function BrandPopup({ brand, onClose }) {
           <p className="brandPopupBlurb">{brand.blurb}</p>
         </div>
 
+        {brand.instagram && (
+          <section className="brandSocialCard" aria-label={`${brand.name} Instagram profile`}>
+            <img className="brandSocialAvatar" src={brand.logo} alt="" />
+            <div className="brandSocialInfo">
+              <div className="brandSocialPlatform">Instagram</div>
+              <div className="brandSocialHandle">@{brand.instagram.handle}</div>
+              <div className="brandSocialName">{brand.name}</div>
+              {brand.instagram.stats?.length > 0 && (
+                <>
+                  <div className="brandSocialStats">
+                    {brand.instagram.stats.map((stat) => (
+                      <div className="brandSocialStat" key={stat.label}>
+                        <strong>{stat.value}</strong>
+                        {stat.label}
+                      </div>
+                    ))}
+                  </div>
+                  {brand.instagram.asOf && (
+                    <p className="brandSocialDate">Profile snapshot · {brand.instagram.asOf}</p>
+                  )}
+                </>
+              )}
+            </div>
+            <a
+              className="brandSocialLink"
+              href={brand.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Instagram ↗
+            </a>
+          </section>
+        )}
+
         <div className="brandPopupGrid">
           {brand.projects.map((p, idx) => (
             <div key={idx} className="brandPopupMedia">
@@ -2649,6 +2761,11 @@ function MarketingContent() {
       id: "maimone-legal",
       name: "Maimone Legal",
       logo: asset("Maimone Legal Scales Logo.webp"),
+      instagram: {
+        handle: "maimone_legal",
+        url: "https://www.instagram.com/maimone_legal/",
+        stats: [],
+      },
       blurb:
         "Developed immigration-focused short-form content and supported social media strategy, audience engagement, and community management for a South Florida law firm.",
       projects: [],
