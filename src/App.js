@@ -2567,7 +2567,7 @@ function BrandPopup({ brand, onClose }) {
             <div className="brandSocialInfo">
               <div className="brandSocialPlatform">Instagram</div>
               <div className="brandSocialHandle">@{brand.instagram.handle}</div>
-              <div className="brandSocialName">{brand.name}</div>
+              <div className="brandSocialName">{brand.instagram.displayName || brand.name}</div>
               {brand.instagram.stats?.length > 0 && (
                 <>
                   <div className="brandSocialStats">
@@ -2764,7 +2764,13 @@ function MarketingContent() {
       instagram: {
         handle: "maimone_legal",
         url: "https://www.instagram.com/maimone_legal/",
-        stats: [],
+        displayName: "Maimone Legal PLLC",
+        stats: [
+          { label: "Posts", value: "723" },
+          { label: "Followers", value: "35.8K" },
+          { label: "Following", value: "305" },
+        ],
+        asOf: "Dec 30, 2026",
       },
       blurb:
         "Developed immigration-focused short-form content and supported social media strategy, audience engagement, and community management for a South Florida law firm.",
