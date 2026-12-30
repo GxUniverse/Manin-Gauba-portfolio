@@ -1646,6 +1646,13 @@ function CRTLayout({
     justify-content:center;
   }
   .mk-brandLogoFrame img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
+  .mk-brandLogoText{
+    padding: 20px;
+    color: var(--text);
+    font: 800 clamp(22px, 2.5vw, 34px)/1.15 "Space Grotesk", Inter;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
   .mk-brandName{ font:700 16px/1.3 Inter; color:var(--text); }
 
   .mk-brandDetailShell{ margin-top:18px; max-width:var(--grid); margin-left:auto; margin-right:auto; overflow-x:hidden; }
@@ -2639,6 +2646,15 @@ function MarketingContent() {
     },
 
     {
+      id: "maimone-legal",
+      name: "Maimone Legal",
+      logo: null,
+      blurb:
+        "Developed immigration-focused short-form content and supported social media strategy, audience engagement, and community management for a South Florida law firm.",
+      projects: [],
+    },
+
+    {
       id: "underground-violet-rave",
       name: "Underground Violet Rave",
       logo: asset("Underground Violet Rave Logo.png"),
@@ -2795,8 +2811,8 @@ function MarketingContent() {
                     Selected Brand Experience
                   </h2>
                   <p className="mk-logoOverlayP">
-                    Tap a logo to see sample visuals. Click any image to view it
-                    larger on the page.
+                    Tap a brand to explore the experience and available sample
+                    visuals.
                   </p>
                 </div>
               </div>
@@ -2824,12 +2840,18 @@ function MarketingContent() {
                   onContextMenu={(e) => e.preventDefault()}
                 >
                   <div className="mk-brandLogoFrame">
-                    <img
-                      src={b.logo}
-                      alt={b.name}
-                      draggable="false"
-                      onContextMenu={(e) => e.preventDefault()}
-                    />
+                    {b.logo ? (
+                      <img
+                        src={b.logo}
+                        alt={b.name}
+                        draggable="false"
+                        onContextMenu={(e) => e.preventDefault()}
+                      />
+                    ) : (
+                      <span className="mk-brandLogoText" aria-hidden="true">
+                        {b.name}
+                      </span>
+                    )}
                   </div>
 
                   <div className="mk-brandName">{b.name}</div>
