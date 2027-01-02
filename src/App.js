@@ -1637,6 +1637,40 @@ function CRTLayout({
 .brandSocialLink:focus-visible{
   background: rgba(255,255,255,.13);
 }
+.brandInstagramFeed{
+  margin: 22px 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px;
+  background: #111;
+  text-align: left;
+}
+.brandInstagramFeedHeader{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.brandInstagramFeedTitle{
+  margin: 0;
+  color: var(--text);
+  font: 800 clamp(18px, 2.5vw, 24px)/1.2 "Space Grotesk", Inter;
+}
+.brandInstagramFeedFrame{
+  display: block;
+  width: 100%;
+  height: clamp(480px, 66vw, 830px);
+  border: 0;
+  border-radius: 10px;
+  background: #111;
+}
+@media (max-width: 640px){
+  .brandInstagramFeedFrame{
+    height: clamp(520px, 150vw, 720px);
+  }
+}
 .brandPopupGrid{
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2561,7 +2595,30 @@ function BrandPopup({ brand, onClose }) {
           <p className="brandPopupBlurb">{brand.blurb}</p>
         </div>
 
-        {brand.instagram && (
+        {brand.instagram?.feedUrl && (
+          <section className="brandInstagramFeed" aria-label={`${brand.name} latest Instagram Reels`}>
+            <div className="brandInstagramFeedHeader">
+              <h4 className="brandInstagramFeedTitle">Latest Instagram Reels</h4>
+              <a
+                className="brandSocialLink"
+                href={brand.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Instagram ↗
+              </a>
+            </div>
+            <iframe
+              className="brandInstagramFeedFrame"
+              src={brand.instagram.feedUrl}
+              title={`Live Instagram profile and five recent Reels from @${brand.instagram.handle}`}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </section>
+        )}
+
+        {brand.instagram && !brand.instagram.feedUrl && (
           <section className="brandSocialCard" aria-label={`${brand.name} Instagram profile`}>
             <img className="brandSocialAvatar" src={brand.logo} alt="" />
             <div className="brandSocialInfo">
@@ -2765,12 +2822,8 @@ function MarketingContent() {
         handle: "maimone_legal",
         url: "https://www.instagram.com/maimone_legal/",
         displayName: "Maimone Legal PLLC",
-        stats: [
-          { label: "Posts", value: "723" },
-          { label: "Followers", value: "35.8K" },
-          { label: "Following", value: "305" },
-        ],
-        asOf: "Dec 30, 2026",
+        // Elfsight maintains profile statistics and the latest five Reels.
+        feedUrl: "https://cd112797b3e149308da537c0daccc408.elf.site",
       },
       blurb:
         "Developed immigration-focused short-form content and supported social media strategy, audience engagement, and community management for a South Florida law firm.",
